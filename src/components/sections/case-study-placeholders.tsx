@@ -23,11 +23,12 @@ export function CaseStudyPlaceholders({ className }: { className?: string }) {
       <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {items.map((item, i) => (
           <Reveal as="li" key={item.id} delay={i * 0.08}>
-            <article className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-white">
+            <article className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-white transition-[border-color,box-shadow,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-teal/25 hover:shadow-[0_24px_48px_-28px_rgb(7_63_64/0.35)]">
               <div className="relative aspect-[16/10] overflow-hidden bg-teal">
                 <Cover variant={i} />
-                <span className="absolute top-4 left-4 rounded-full bg-white/90 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-wide text-teal uppercase">
-                  Placeholder
+                <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-wide text-teal uppercase">
+                  <span aria-hidden className="size-1.5 rounded-full bg-gold" />
+                  Placeholder · Awaiting approval
                 </span>
                 <span className="absolute bottom-4 left-4 font-display text-sm font-semibold text-white/80">
                   Project showcase {String(i + 1).padStart(2, "0")}
@@ -36,6 +37,7 @@ export function CaseStudyPlaceholders({ className }: { className?: string }) {
               <div className="flex flex-1 flex-col p-6 sm:p-7">
                 <p className="text-xs font-semibold tracking-[0.16em] text-muted uppercase">{item.industry}</p>
                 <h3 className="mt-2 text-xl font-bold text-teal">Case study in preparation</h3>
+                <p className="mt-2 text-sm text-muted">Details publish only with client permission and verified results.</p>
                 <dl className="mt-5 flex-1 space-y-3.5 text-sm">
                   {["Challenge", "Approach", "Verified results"].map((label) => (
                     <div key={label} className="grid grid-cols-[7.5rem_1fr] items-center gap-3">

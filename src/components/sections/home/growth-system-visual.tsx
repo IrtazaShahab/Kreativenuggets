@@ -13,9 +13,9 @@ export function GrowthSystemVisual() {
 
   return (
     <figure className="relative mx-auto w-full max-w-[34rem] animate-fade-up [animation-delay:150ms]">
-      <div aria-hidden className="absolute -inset-10 rounded-full bg-gold/10 blur-3xl" />
+      <div aria-hidden className="absolute -inset-10 animate-soft-pulse rounded-full bg-gold/10 blur-3xl [animation-duration:6s]" />
 
-      <div className="relative overflow-hidden rounded-[1.25rem] border border-white/10 bg-teal-900/60 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)] backdrop-blur-sm">
+      <div className="relative animate-float overflow-hidden rounded-[1.25rem] border border-white/10 bg-teal-900/60 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)] backdrop-blur-sm">
         {/* Panel header */}
         <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
           <div className="flex items-center gap-2.5">
@@ -65,8 +65,10 @@ export function GrowthSystemVisual() {
                       "relative z-10 inline-flex size-9 items-center justify-center rounded-full border sm:size-10",
                       last
                         ? "border-gold bg-gold text-teal"
-                        : "border-white/15 bg-teal-800 text-white/85",
+                        : "animate-signal border-white/15 bg-teal-800 text-white/85",
                     )}
+                    // Signal passes through the stages in order, then rests.
+                    style={last ? undefined : { animationDelay: `${1.6 + i * 0.55}s` }}
                   >
                     {last && (
                       <span aria-hidden className="motion-decorative absolute inset-0 animate-pulse-ring rounded-full border border-gold" />
@@ -89,11 +91,15 @@ export function GrowthSystemVisual() {
                   <span aria-hidden className="h-1.5 w-20 overflow-hidden rounded-full bg-white/[0.07] sm:w-32">
                     <span
                       className={cn(
-                        "block h-full origin-left animate-grow-x rounded-full",
+                        "relative block h-full origin-left animate-grow-x overflow-hidden rounded-full",
                         last ? "bg-gold" : "bg-linear-to-r from-white/25 to-white/55",
                       )}
                       style={{ width: `${FILL[i]}%`, animationDelay: `${300 + i * 140}ms` }}
-                    />
+                    >
+                      {last && (
+                        <span className="motion-decorative absolute inset-y-0 left-0 w-1/3 animate-shimmer bg-linear-to-r from-transparent via-white/70 to-transparent [animation-delay:1.8s]" />
+                      )}
+                    </span>
                   </span>
                 </li>
               );

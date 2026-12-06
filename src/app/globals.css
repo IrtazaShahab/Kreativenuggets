@@ -19,6 +19,8 @@
   --color-teal-800: #0a4a4b;
   --color-teal-700: #12595a;
   --color-gold-soft: #fbe9b0;
+  /* Raised surface on deep-teal sections (cards, dropdown hover) */
+  --color-teal-card: #145655;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, sans-serif;
@@ -34,6 +36,100 @@
   --animate-grow-x: grow-x 1.4s var(--ease-out-expo) both;
   --animate-flow-y: flow-y 1.6s linear infinite;
   --animate-fade-up: fade-up 0.9s var(--ease-out-expo) both;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-glow-drift: glow-drift 22s ease-in-out infinite alternate;
+  --animate-grid-drift: grid-drift 28s linear infinite;
+  --animate-signal: signal 5s var(--ease-out-expo) infinite;
+  --animate-shimmer: shimmer 3.6s ease-in-out infinite;
+  --animate-dash: dash 1.4s linear infinite;
+  --animate-soft-pulse: soft-pulse 3.2s ease-in-out infinite;
+  --animate-dropdown-in: dropdown-in 0.18s var(--ease-out-expo) both;
+  --animate-track-sweep: track-sweep 6s ease-in-out infinite;
+
+  @keyframes track-sweep {
+    0% {
+      left: 0;
+      opacity: 0;
+    }
+    12%,
+    88% {
+      opacity: 1;
+    }
+    100% {
+      left: calc(100% - 6rem);
+      opacity: 0;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes glow-drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(-6%, 8%, 0) scale(1.12);
+    }
+  }
+  @keyframes grid-drift {
+    to {
+      background-position:
+        28px 28px,
+        0 0;
+    }
+  }
+  /* A stage node lights up briefly, in sequence, as a signal passes through. */
+  @keyframes signal {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(244 197 66 / 0);
+      border-color: rgb(255 255 255 / 0.15);
+    }
+    6% {
+      box-shadow: 0 0 0 6px rgb(244 197 66 / 0.18);
+      border-color: rgb(244 197 66 / 0.9);
+    }
+    20% {
+      box-shadow: 0 0 0 0 rgb(244 197 66 / 0);
+      border-color: rgb(255 255 255 / 0.15);
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-120%);
+    }
+    60%,
+    100% {
+      transform: translateX(220%);
+    }
+  }
+  @keyframes dash {
+    to {
+      background-position: 0 20px;
+    }
+  }
+  @keyframes soft-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(244 197 66 / 0.35);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgb(244 197 66 / 0);
+    }
+  }
+  @keyframes dropdown-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
 
   @keyframes grow-x {
     from {
@@ -153,6 +249,16 @@
   background-size: 32px 32px;
 }
 
+/* Dotted grid for deep-teal sections; pairs with animate-grid-drift. */
+@utility bg-dots {
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1.6px),
+    linear-gradient(transparent, transparent);
+  background-size:
+    28px 28px,
+    100% 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -161,10 +267,16 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
   .motion-decorative {
     display: none !important;
+  }
+  /* Entrance reveals: show content immediately, overriding Framer's inline styles */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

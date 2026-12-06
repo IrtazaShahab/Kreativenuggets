@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, ArrowRight, Check, Info, LoaderCircle, Mail, MessageCircle } from "lucide-react";
+import { AlertCircle, ArrowRight, Info, LoaderCircle, Mail, MessageCircle } from "lucide-react";
 import { submitEnquiry } from "@/app/contact/actions";
 import { site } from "@/data/site";
 import { buttonVariants } from "@/components/ui/button";
+import { Listbox } from "@/components/ui/listbox";
 import { track } from "@/lib/analytics";
 import { readAttribution } from "@/lib/attribution";
 import { whatsappUrl } from "@/lib/links";
@@ -23,6 +24,11 @@ import {
 } from "@/lib/validation/enquiry";
 
 type Outcome = "idle" | "preview" | "delivered" | "error";
+
+const toOptions = (values: readonly string[]) => values.map((v) => ({ value: v, label: v }));
+const industryListOptions = toOptions(industryOptions);
+const serviceListOptions = toOptions(serviceOptions);
+const budgetListOptions = toOptions(budgetOptions);
 
 const inputClass =
   "block h-12 w-full rounded-xl border border-line bg-white px-4 text-[0.9375rem] text-charcoal placeholder:text-muted/70 transition-[border-color,box-shadow] outline-none focus:border-teal focus:ring-4 focus:ring-teal/10 aria-[invalid=true]:border-red-600 aria-[invalid=true]:focus:ring-red-600/10";
@@ -46,7 +52,6 @@ export function EnquiryForm() {
     mode: "onTouched",
   });
 
-  const selectedServices = useWatch({ control, name: "services" });
 
   const onSubmit = async (data: Enquiry, event?: React.BaseSyntheticEvent) => {
     const form = event?.target as HTMLFormElement | undefined;
@@ -126,17 +131,26 @@ export function EnquiryForm() {
         <Field label="Phone / WhatsApp" error={errors.phone?.message ?? errors.countryCode?.message} required>
           {(p) => (
             <div className="flex gap-2">
-              <select
-                {...register("countryCode")}
-                aria-label="Country code"
-                className={cn(inputClass, "w-[7.25rem] shrink-0 px-3")}
-              >
-                {countryCodes.map((c) => (
-                  <option key={c.value} value={c.value}>
-                    {c.value === "other" ? "Other" : c.value}
-                  </option>
-                ))}
-              </select>
+              <Controller
+                control={control}
+                name="countryCode"
+                render={({ field }) => (
+                  <Listbox
+                    id="enquiry-country-code"
+                    label="Country code"
+                    ariaLabel="Country code"
+                    options={countryCodes}
+                    value={field.value}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    buttonRef={field.ref}
+                    placeholder="Code"
+                    triggerText={(o) => (o.value === "other" ? "Other" : o.value)}
+                    className="w-[7.25rem] shrink-0"
+                    panelClassName="w-64"
+                  />
+                )}
+              />
               <input {...p} {...register("phone")} type="tel" autoComplete="tel-national" inputMode="tel" placeholder="Number" className={inputClass} />
             </div>
           )}
@@ -150,56 +164,74 @@ export function EnquiryForm() {
         </Field>
         <Field label="Industry" error={errors.industry?.message} required>
           {(p) => (
-            <select {...p} {...register("industry")} className={inputClass}>
-              <option value="" disabled>
-                Select your industry
-              </option>
-              {industryOptions.map((o) => (
-                <option key={o} value={o}>
-                  {o}
-                </option>
-              ))}
-            </select>
+            <Controller
+              control={control}
+              name="industry"
+              render={({ field }) => (
+                <Listbox
+                  id={p.id}
+                  label="Industry"
+                  options={industryListOptions}
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  buttonRef={field.ref}
+                  placeholder="Select your industry"
+                  required
+                  invalid={p["aria-invalid"]}
+                  describedBy={p["aria-describedby"]}
+                />
+              )}
+            />
           )}
         </Field>
       </div>
 
-      <fieldset aria-describedby={errors.services ? "services-error" : undefined}>
-        <legend className="mb-3 text-sm font-semibold text-charcoal">
-          Services required <span className="text-red-700" aria-hidden>*</span>
-          <span className="sr-only"> (required)</span>
-        </legend>
-        <div className="flex flex-wrap gap-2">
-          {serviceOptions.map((s) => {
-            const checked = selectedServices?.includes(s);
-            return (
-              <label
-                key={s}
-                className={cn(
-                  "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-teal/20",
-                  checked ? "border-teal bg-teal text-white" : "border-line bg-white text-charcoal/80 hover:border-teal/40",
-                )}
-              >
-                <input type="checkbox" value={s} {...register("services")} className="sr-only" />
-                {checked && <Check aria-hidden className="size-3.5 text-gold" strokeWidth={3} />}
-                {s}
-              </label>
-            );
-          })}
-        </div>
-        {errors.services?.message && <ErrorText id="services-error">{errors.services.message}</ErrorText>}
-      </fieldset>
+      <Field label="Services required" error={errors.services?.message} required hint="Select one or more">
+        {(p) => (
+          <Controller
+            control={control}
+            name="services"
+            render={({ field }) => (
+              <Listbox
+                multiple
+                id={p.id}
+                label="Services required"
+                options={serviceListOptions}
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                buttonRef={field.ref}
+                placeholder="Select the services you need"
+                required
+                invalid={p["aria-invalid"]}
+                describedBy={p["aria-describedby"]}
+              />
+            )}
+          />
+        )}
+      </Field>
 
       <Field label="Monthly marketing budget" error={errors.budget?.message} hint="Optional">
         {(p) => (
-          <select {...p} {...register("budget")} className={inputClass}>
-            <option value="">Select a range</option>
-            {budgetOptions.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
+          <Controller
+            control={control}
+            name="budget"
+            render={({ field }) => (
+              <Listbox
+                id={p.id}
+                label="Monthly marketing budget"
+                options={budgetListOptions}
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                buttonRef={field.ref}
+                placeholder="Select a range"
+                invalid={p["aria-invalid"]}
+                describedBy={p["aria-describedby"]}
+              />
+            )}
+          />
         )}
       </Field>
 

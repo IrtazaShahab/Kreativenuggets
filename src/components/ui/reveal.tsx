@@ -1,11 +1,16 @@
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
+import { m } from "framer-motion";
 import type { ReactNode } from "react";
 
 /**
- * Subtle entrance animation (handoff §2.4). Renders static content when the
- * user prefers reduced motion.
+ * Subtle entrance animation (handoff §2.4).
+ *
+ * The server can't know the visitor's motion preference, so this always renders
+ * the same element (branching on useReducedMotion caused a hydration mismatch
+ * that left content stuck at opacity 0). Reduced motion is handled by
+ * MotionConfig reducedMotion="user" (no movement) plus the [data-reveal] rule in
+ * globals.css, which shows the content immediately.
  */
 export function Reveal({
   children,
@@ -20,16 +25,11 @@ export function Reveal({
   className?: string;
   as?: "div" | "li";
 }) {
-  const reduce = useReducedMotion();
   const Comp = as === "li" ? m.li : m.div;
-
-  if (reduce) {
-    const Static = as;
-    return <Static className={className}>{children}</Static>;
-  }
 
   return (
     <Comp
+      data-reveal=""
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}

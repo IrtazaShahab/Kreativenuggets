@@ -27,7 +27,7 @@ export default function ServicesPage() {
         <BookCallButton placement="services_hero" size="lg" />
       </PageHero>
 
-      <section aria-label="All services" className="surface-light bg-white py-20 lg:py-28">
+      <section aria-label="All services" className="surface-light bg-offwhite py-20 lg:py-28">
         <div className="container-page">
           <ServiceCards />
         </div>
