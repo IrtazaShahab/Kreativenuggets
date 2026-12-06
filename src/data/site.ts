@@ -32,7 +32,24 @@ export const site: SiteSettings = {
     { platform: "x", label: "X (Twitter)", href: "https://x.com/KEnvision360" },
     { platform: "facebook", label: "Facebook", href: "https://www.facebook.com/KreativeNuggets/" },
   ],
-  // PLACEHOLDER: official logo file not yet added to /public. When it is, set
-  // e.g. { onLight: { src: "/images/<file>", width, height }, onDark: {...} }.
-  logo: null,
+  // Official logo files supplied by the client (public/images). Both are opaque
+  // JPEG/PNG artwork on their own dark #023D4F tile, so they read on light and
+  // teal surfaces alike; they are displayed as supplied, never recoloured.
+  logo: {
+    full: {
+      src: "/images/825336951_122282141438166852_456714478974739842_n%20-%20Copy.jpg.jpeg",
+      width: 1254,
+      height: 1254,
+      // Artwork spans x 127–1154, y 383–838 of the square file; show it with a
+      // 48px margin instead of the full square (which would shrink the text).
+      view: { x: 79, y: 335, width: 1123, height: 551 },
+    },
+    mark: {
+      src: "/images/Minimalist%20Kn%20Logo%20Icon.png",
+      width: 1254,
+      height: 1254,
+      // Rounded tile (radius ≈ 174px) on a square file with white corners.
+      cornerRadius: 0.145,
+    },
+  },
 };

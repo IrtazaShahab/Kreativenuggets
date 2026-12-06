@@ -53,7 +53,7 @@ export function siteJsonLd() {
         description: site.description,
         email: site.contact.email,
         telephone: site.contact.phoneE164,
-        ...(site.logo ? { logo: new URL(site.logo.onLight.src, site.url).toString() } : {}),
+        logo: new URL(site.logo.full.src, site.url).toString(),
         sameAs: site.socials.map((s) => s.href),
       },
       {

@@ -4,7 +4,7 @@ Handoff §20 asks for an open-items register and says missing information must n
 
 | Item | Owner | Status | Where it shows in the preview |
 | --- | --- | --- | --- |
-| Official logo (SVG, light and dark), KN monogram, favicon | Client | Pending | Typographic wordmark until the file is added to `/public` and set in `site.logo` (`src/data/site.ts`); `Wordmark` then renders it everywhere. Placeholder favicon (`src/app/icon.svg`) |
+| Official logo: transparent SVG/PNG versions, favicon | Client | Partly done | Full logo and kn monogram (opaque JPEG/PNG on their own #023D4F tile) are in `public/images` and set in `site.logo`. A transparent version would let the logo sit directly on teal without its tile. Favicon is still the placeholder `src/app/icon.svg` |
 | Approved social media URLs | Client | Done | LinkedIn, Instagram, X and Facebook in `site.socials`; shown as icons in the footer and as `sameAs` in the JSON-LD |
 | Booking provider, account and URL | Client | Pending | "Book a Strategy Call" links to `/contact#enquiry`, which says online booking is coming soon (`src/lib/links.ts`) |
 | CRM platform and access | Client | Pending | The enquiry form validates on client and server, then shows a labelled preview state. Nothing is delivered. |

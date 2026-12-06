@@ -33,12 +33,8 @@ export type SiteSettings = {
   bookingUrl: string | null;
   /** Approved social profiles only (handoff §11). */
   socials: SocialProfile[];
-  /**
-   * Official logo files in /public. `null` keeps the typographic placeholder
-   * wordmark. `onDark` is the variant for teal backgrounds (transparent
-   * header over the hero, footer); it falls back to `onLight` when omitted.
-   */
-  logo: { onLight: LogoAsset; onDark?: LogoAsset } | null;
+  /** Official logo files in /public (handoff §2.5). */
+  logo: BrandLogo;
 };
 
 export type SocialPlatform = "linkedin" | "instagram" | "x" | "facebook";
@@ -51,7 +47,26 @@ export type SocialProfile = {
 };
 
 /** Intrinsic pixel size of the file, used to keep the aspect ratio. */
-export type LogoAsset = { src: string; width: number; height: number };
+export type LogoAsset = {
+  src: string;
+  width: number;
+  height: number;
+  /**
+   * Region of the file to display, in file pixels. Used to trim empty
+   * background margin around the artwork; the artwork itself is never cut.
+   * Omit to show the whole file.
+   */
+  view?: { x: number; y: number; width: number; height: number };
+  /** Corner radius of the artwork's own tile, as a fraction of its width (hides square-file corners). */
+  cornerRadius?: number;
+};
+
+export type BrandLogo = {
+  /** Full "kreative nuggets." lockup. */
+  full: LogoAsset;
+  /** "kn" monogram, for compact layouts. */
+  mark: LogoAsset;
+};
 
 export type Service = {
   slug: string;
