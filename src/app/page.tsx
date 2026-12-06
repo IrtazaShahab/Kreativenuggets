@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import { Hero } from "@/components/sections/home/hero";
+import { Results } from "@/components/sections/home/results";
 import { Capabilities } from "@/components/sections/home/capabilities";
 import { ProblemSolution } from "@/components/sections/home/problem-solution";
 import { ServicesGrid } from "@/components/sections/home/services-grid";
@@ -22,6 +23,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Results />
       <Capabilities />
       <ProblemSolution />
       <ServicesGrid />

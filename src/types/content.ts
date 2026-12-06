@@ -103,6 +103,14 @@ export type FeatureCard = {
   icon: LucideIcon;
 };
 
+/** Headline performance figure, displayed exactly as supplied by the client. */
+export type ResultStat = {
+  /** Final display value, e.g. "$5M+" or "1,200%+". */
+  value: string;
+  label: string;
+  description: string;
+};
+
 /** Case study placeholder. Real entries require client-approved evidence (handoff §8). */
 export type CaseStudyPreview = {
   id: string;

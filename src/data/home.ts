@@ -12,7 +12,7 @@ import {
   Repeat,
   TrendingUp,
 } from "lucide-react";
-import type { Capability, CaseStudyPreview, FeatureCard, FrameworkStep } from "@/types/content";
+import type { Capability, CaseStudyPreview, FeatureCard, FrameworkStep, ResultStat } from "@/types/content";
 
 /**
  * Homepage content — Developer Handoff §4, Sections 1–9.
@@ -38,6 +38,21 @@ export const home = {
       { label: "Automation", icon: Repeat, tags: "CRM · Follow-up" }, // DRAFT tags
       { label: "Revenue", icon: TrendingUp, tags: "Measurable growth" },
     ],
+  },
+
+  /** Results & marketing impact — figures supplied by the client; display exactly as given. */
+  results: {
+    eyebrow: "Proven Performance",
+    title: "Growth-Packed Numbers. Proven Impact.",
+    body: "Driving measurable marketing impact across industries, platforms, and growth strategies.",
+    stats: [
+      { value: "$5M+", label: "Ad Spend Managed", description: "Across paid advertising campaigns." },
+      { value: "1,200%+", label: "ROAS Achieved", description: "Return on advertising spend." },
+      { value: "3,600%+", label: "Branded Search Growth", description: "Increase in brand keyword search volume." },
+      { value: "10+", label: "Industries Served", description: "Cross-industry marketing experience." },
+    ] satisfies ResultStat[],
+    // DRAFT: qualifier so the headline figures don't read as typical per-campaign results.
+    note: "Results vary by campaign, industry and budget.",
   },
 
   capabilities: {
