@@ -48,7 +48,7 @@ export function SiteHeader() {
       )}
     >
       <div className="container-page flex h-18 items-center justify-between gap-6">
-        <Wordmark tone={solid ? "light" : "dark"} />
+        <Wordmark tone={solid ? "light" : "dark"} preload />
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">

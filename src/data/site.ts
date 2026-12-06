@@ -14,7 +14,7 @@ export const site: SiteSettings = {
   brandStatement:
     "Kreative Nuggets combines human intelligence, creative thinking, performance marketing, and artificial intelligence to help businesses turn marketing into measurable growth.",
   contact: {
-    email: "info.info.kreative.envision@gmail.com",
+    email: "info.kreative.envision@gmail.com",
     phoneDisplay: "+92 348 4599925",
     phoneE164: "+923484599925",
     whatsappNumber: "923484599925",
@@ -25,6 +25,14 @@ export const site: SiteSettings = {
   // PLACEHOLDER: booking provider/account not yet supplied by the client.
   // Do not hardcode a booking URL until the account is set up (handoff §10.6).
   bookingUrl: null,
-  // PLACEHOLDER: approved social media URLs pending from the client.
-  socials: [],
+  // Official profiles supplied by the client.
+  socials: [
+    { platform: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/kreativenuggets" },
+    { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/kreativenuggets/" },
+    { platform: "x", label: "X (Twitter)", href: "https://x.com/KEnvision360" },
+    { platform: "facebook", label: "Facebook", href: "https://www.facebook.com/KreativeNuggets/" },
+  ],
+  // PLACEHOLDER: official logo file not yet added to /public. When it is, set
+  // e.g. { onLight: { src: "/images/<file>", width, height }, onDark: {...} }.
+  logo: null,
 };

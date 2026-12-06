@@ -6,6 +6,7 @@ import { site } from "@/data/site";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { Wordmark } from "@/components/ui/wordmark";
 import { EmailText } from "@/components/ui/email-text";
+import { SocialLinks } from "@/components/ui/social-icons";
 import { mailtoUrl, telUrl, whatsappUrl } from "@/lib/links";
 
 /** Global footer — Developer Handoff §11. */
@@ -14,9 +15,9 @@ export function SiteFooter() {
     <footer className="relative overflow-hidden bg-teal-900 text-white">
       <div aria-hidden className="bg-grid absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
       <div className="container-page relative">
-        <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
+        <div className="grid gap-x-8 gap-y-11 py-14 sm:py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-y-12 lg:py-20">
           <div className="lg:col-span-4">
-            <Wordmark tone="dark" className="text-2xl" />
+            <Wordmark tone="dark" size="lg" />
             <p className="mt-5 font-display text-lg font-medium text-gold">{site.tagline}</p>
             <p className="mt-4 max-w-sm text-[0.9375rem] leading-relaxed text-white/60">
               {site.description}
@@ -44,7 +45,18 @@ export function SiteFooter() {
             ))}
           </FooterColumn>
 
-          <FooterColumn title="Contact" className="lg:col-span-3">
+          <FooterColumn
+            title="Contact"
+            className="lg:col-span-3"
+            after={
+              site.socials.length > 0 && (
+                <div className="mt-8 border-t border-white/10 pt-6">
+                  <h3 className="text-xs font-semibold tracking-[0.16em] text-white/40 uppercase">Follow us</h3>
+                  <SocialLinks placement="footer" className="mt-4" />
+                </div>
+              )
+            }
+          >
             <li>
               <TrackedLink
                 href={mailtoUrl}
@@ -82,27 +94,11 @@ export function SiteFooter() {
               <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
               {site.contact.location}
             </li>
-            <li className="pt-3">
-              <p className="text-xs font-semibold tracking-[0.16em] text-white/40 uppercase">Follow</p>
-              {site.socials.length > 0 ? (
-                <ul className="mt-2 flex flex-wrap gap-4">
-                  {site.socials.map((s) => (
-                    <li key={s.href}>
-                      <a href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                        {s.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                // PLACEHOLDER: approved social profile URLs pending from client (handoff §20).
-                <p className="mt-2 text-sm text-white/45">Social profiles coming soon.</p>
-              )}
-            </li>
           </FooterColumn>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/10 py-7 text-sm text-white/50 md:flex-row md:items-center md:justify-between">
+        {/* Extra bottom padding below lg keeps the legal links clear of the floating WhatsApp button */}
+        <div className="flex flex-col gap-4 border-t border-white/10 pt-7 pb-24 text-sm text-white/50 md:flex-row md:items-center md:justify-between lg:pb-7">
           <p>© 2026 Kreative Nuggets. All rights reserved.</p>
           <ul className="flex gap-6">
             {legalNav.map((l) => (
@@ -125,10 +121,13 @@ function FooterColumn({
   title,
   className,
   children,
+  after,
 }: {
   title: string;
   className?: string;
   children: React.ReactNode;
+  /** Content rendered below the link list (e.g. social links). */
+  after?: React.ReactNode;
 }) {
   return (
     <div className={className}>
@@ -136,6 +135,7 @@ function FooterColumn({
         {title}
       </h2>
       <ul className="mt-5 space-y-3">{children}</ul>
+      {after}
     </div>
   );
 }

@@ -31,9 +31,27 @@ export type SiteSettings = {
   };
   /** Booking provider URL. `null` until the client confirms a provider (handoff §10.6). */
   bookingUrl: string | null;
-  /** Approved social profiles only (handoff §11). Empty until supplied. */
-  socials: { label: string; href: string }[];
+  /** Approved social profiles only (handoff §11). */
+  socials: SocialProfile[];
+  /**
+   * Official logo files in /public. `null` keeps the typographic placeholder
+   * wordmark. `onDark` is the variant for teal backgrounds (transparent
+   * header over the hero, footer); it falls back to `onLight` when omitted.
+   */
+  logo: { onLight: LogoAsset; onDark?: LogoAsset } | null;
 };
+
+export type SocialPlatform = "linkedin" | "instagram" | "x" | "facebook";
+
+export type SocialProfile = {
+  platform: SocialPlatform;
+  /** Platform name as shown to people, e.g. "LinkedIn". */
+  label: string;
+  href: string;
+};
+
+/** Intrinsic pixel size of the file, used to keep the aspect ratio. */
+export type LogoAsset = { src: string; width: number; height: number };
 
 export type Service = {
   slug: string;

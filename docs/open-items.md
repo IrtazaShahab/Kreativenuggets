@@ -4,8 +4,8 @@ Handoff §20 asks for an open-items register and says missing information must n
 
 | Item | Owner | Status | Where it shows in the preview |
 | --- | --- | --- | --- |
-| Official logo (SVG, light and dark), KN monogram, favicon | Client | Pending | Typographic wordmark (`src/components/ui/wordmark.tsx`) and a neutral placeholder favicon (`src/app/icon.svg`) |
-| Approved social media URLs | Client | Pending | Footer reads "Social profiles coming soon." (`site.socials` is empty) |
+| Official logo (SVG, light and dark), KN monogram, favicon | Client | Pending | Typographic wordmark until the file is added to `/public` and set in `site.logo` (`src/data/site.ts`); `Wordmark` then renders it everywhere. Placeholder favicon (`src/app/icon.svg`) |
+| Approved social media URLs | Client | Done | LinkedIn, Instagram, X and Facebook in `site.socials`; shown as icons in the footer and as `sameAs` in the JSON-LD |
 | Booking provider, account and URL | Client | Pending | "Book a Strategy Call" links to `/contact#enquiry`, which says online booking is coming soon (`src/lib/links.ts`) |
 | CRM platform and access | Client | Pending | The enquiry form validates on client and server, then shows a labelled preview state. Nothing is delivered. |
 | Enquiry email recipient and sending configuration | Client and developer | Pending | Same as above |

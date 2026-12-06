@@ -53,7 +53,8 @@ export function siteJsonLd() {
         description: site.description,
         email: site.contact.email,
         telephone: site.contact.phoneE164,
-        // logo and sameAs omitted until official logo and social URLs are supplied.
+        ...(site.logo ? { logo: new URL(site.logo.onLight.src, site.url).toString() } : {}),
+        sameAs: site.socials.map((s) => s.href),
       },
       {
         "@type": "WebSite",
