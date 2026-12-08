@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/data/services";
-import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 import type { Service } from "@/types/content";
 
-/** Service card grid — homepage Section 4, /services and related-service lists. */
+/**
+ * Service card grid — homepage Section 4, /services and related-service lists.
+ * No per-card entrance: the surrounding section provides one.
+ */
 export function ServiceCards({ items = services, className }: { items?: Service[]; className?: string }) {
   return (
     <ul className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5", className)}>
-      {items.map((service, i) => (
-        <Reveal as="li" key={service.slug} delay={(i % 4) * 0.06}>
+      {items.map((service) => (
+        <li key={service.slug}>
           <Link
             href={`/services/${service.slug}`}
             className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white p-6 transition-[border-color,box-shadow,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-teal/30 hover:shadow-[0_24px_48px_-28px_rgb(7_63_64/0.35)] sm:p-7"
@@ -30,7 +32,7 @@ export function ServiceCards({ items = services, className }: { items?: Service[
               <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </Link>
-        </Reveal>
+        </li>
       ))}
     </ul>
   );

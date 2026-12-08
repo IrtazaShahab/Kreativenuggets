@@ -7,14 +7,12 @@ import { IndustryCards } from "@/components/sections/industry-cards";
 export function IndustriesGrid() {
   const ind = home.industries;
   return (
-    <section aria-labelledby="industries-title" className="surface-light bg-offwhite py-20 lg:py-28">
-      <div className="container-page">
-        <Reveal>
-          <SectionHeading id="industries-title" eyebrow="Industries" title={ind.title} body={ind.body} layout="split" />
-        </Reveal>
+    <section aria-labelledby="industries-title" className="surface-light bg-white py-20 lg:py-28">
+      <Reveal className="container-page">
+        <SectionHeading id="industries-title" eyebrow="Industries" title={ind.title} body={ind.body} layout="split" />
 
         <IndustryCards className="mt-14 lg:mt-16" />
-      </div>
+      </Reveal>
     </section>
   );
 }

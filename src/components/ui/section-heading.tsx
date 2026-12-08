@@ -18,10 +18,7 @@ export function Eyebrow({
         className,
       )}
     >
-      <span
-        aria-hidden
-        className={cn("h-px w-8", tone === "dark" ? "bg-gold/70" : "bg-gold")}
-      />
+      <span aria-hidden className="h-0.5 w-8 rounded-full bg-gold" />
       {children}
     </p>
   );
@@ -78,7 +75,7 @@ export function SectionHeading({
           className={cn(
             layout === "split" ? "lg:col-span-5 lg:pb-1.5" : "mt-5",
             "text-lead",
-            dark ? "text-white/70" : "text-muted",
+            dark ? "text-white/75" : "text-muted",
           )}
         >
           {body && <p>{body}</p>}

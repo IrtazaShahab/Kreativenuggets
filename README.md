@@ -15,7 +15,7 @@ This is the marketing website for Kreative Nuggets, an AI-powered growth marketi
 | Styling | Tailwind CSS v4, with design tokens in `src/app/globals.css` |
 | UI | shadcn-style primitives (`cn()` + variants), without Radix for now |
 | Icons | Lucide React, one family at a 1.5–2 stroke weight |
-| Motion | Framer Motion via `LazyMotion` (DOM features only); honours `prefers-reduced-motion` |
+| Motion | CSS only: transform/opacity keyframes in `globals.css`, entrances via one shared IntersectionObserver (`ViewportEffects`); honours `prefers-reduced-motion` |
 | Forms | React Hook Form + Zod, with one schema shared by client and server action |
 | CMS (planned) | Sanity; see [docs/sanity-cms-plan.md](docs/sanity-cms-plan.md) |
 | Hosting (proposed) | Vercel |
@@ -52,7 +52,7 @@ src/
     insights/                Categories and upcoming articles
     contact/                 Enquiry form plus server action (preview mode)
     privacy-policy/, terms-and-conditions/   Placeholders (noindex)
-    sitemap.ts, robots.ts, opengraph-image.tsx, icon.svg, not-found.tsx
+    sitemap.ts, robots.ts, opengraph-image.tsx, favicon.ico, apple-icon.png, not-found.tsx
   components/
     layout/                  Header, mobile menu, footer, WhatsApp button, providers
     sections/                Page sections; home/ holds the homepage sections

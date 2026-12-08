@@ -8,17 +8,23 @@ import { cn } from "@/lib/utils";
  * Section 6 — AI-powered agency (handoff §4), on deep teal.
  * The workflow visual deliberately places human strategy before, and human
  * review after, AI-assisted work: AI never replaces human judgment.
+ * Its loops animate transform/opacity only and pause offscreen (motion zone).
  */
 export function AiAgency() {
   const a = home.ai;
   return (
-    <section aria-labelledby="ai-title" className="relative isolate overflow-hidden bg-teal py-20 text-white lg:py-28">
+    <section
+      aria-labelledby="ai-title"
+      data-motion-zone=""
+      suppressHydrationWarning
+      className="relative isolate overflow-hidden bg-teal py-20 text-white lg:py-28"
+    >
       <div aria-hidden className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_60%_60%_at_75%_40%,black,transparent)]" />
-      <div aria-hidden className="absolute top-10 right-[-8%] -z-10 size-[36rem] animate-glow-drift rounded-full bg-teal-card/70 blur-[130px]" />
+      <div aria-hidden className="absolute top-[-6.5rem] right-[calc(-8%-9rem)] -z-10 size-[54rem] rounded-full bg-[radial-gradient(closest-side,rgb(20_86_85/0.7),transparent)] lg:animate-glow-drift" />
 
-      <div className="container-page">
+      <Reveal className="container-page">
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <Eyebrow tone="dark">{a.eyebrow}</Eyebrow>
             <h2 id="ai-title" className="mt-5 text-h2 font-bold text-white">
               {a.title}
@@ -28,16 +34,16 @@ export function AiAgency() {
                 <p key={p}>{p}</p>
               ))}
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.1} className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <WorkflowVisual />
-          </Reveal>
+          </div>
         </div>
 
         <ul className="mt-16 grid gap-4 md:grid-cols-3 lg:mt-20 lg:gap-5">
-          {a.cards.map((card, i) => (
-            <Reveal as="li" key={card.title} delay={i * 0.1}>
+          {a.cards.map((card) => (
+            <li key={card.title}>
               <article className="group h-full rounded-card border border-white/10 bg-teal-card p-6 transition-[border-color,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-gold/40 sm:p-7">
                 <span className="inline-flex size-11 items-center justify-center rounded-xl bg-gold text-teal transition-transform duration-500 ease-out-expo group-hover:scale-105">
                   <card.icon aria-hidden className="size-5" strokeWidth={1.75} />
@@ -45,10 +51,10 @@ export function AiAgency() {
                 <h3 className="mt-6 text-xl font-bold text-white">{card.title}</h3>
                 <p className="mt-2.5 leading-relaxed text-white/70">{card.description}</p>
               </article>
-            </Reveal>
+            </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -58,7 +64,7 @@ function WorkflowVisual() {
   return (
     <figure className="relative overflow-hidden rounded-[1.25rem] border border-white/10 bg-teal-900/70 p-5 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)] sm:p-8">
       <div aria-hidden className="bg-grid absolute inset-0 opacity-70" />
-      <div aria-hidden className="absolute -right-24 -bottom-24 size-72 rounded-full bg-gold/10 blur-3xl" />
+      <div aria-hidden className="absolute -right-32 -bottom-32 size-[26rem] rounded-full bg-[radial-gradient(closest-side,rgb(244_197_66/0.1),transparent)]" />
 
       <ol className="relative">
         <Step icon={UserRound} label="Human" title={w.input} />
@@ -77,11 +83,15 @@ function WorkflowVisual() {
             {w.aiTasks.map((t, i) => (
               <li
                 key={t}
-                // Tasks light up in turn, like work moving through the pipeline.
-                style={{ animationDelay: `${i * 0.7}s`, animationDuration: "3.5s" }}
-                className="animate-signal rounded-full border border-white/15 bg-teal-900/60 px-3 py-1 text-xs text-white/80"
+                className="relative rounded-full border border-white/15 bg-teal-900/60 px-3 py-1 text-xs text-white/80"
               >
                 {t}
+                {/* Tasks light up in turn, like work moving through the pipeline. */}
+                <span
+                  aria-hidden
+                  className="absolute -inset-px animate-signal-ring rounded-full border border-gold/90 opacity-0 shadow-[0_0_0_6px_rgb(244_197_66/0.18)]"
+                  style={{ animationDelay: `${i * 0.7}s`, animationDuration: "3.5s" }}
+                />
               </li>
             ))}
           </ul>
@@ -100,7 +110,8 @@ function WorkflowVisual() {
           strokeOpacity=".55"
           strokeDasharray="3 4"
           vectorEffect="non-scaling-stroke"
-          className="animate-flow [animation-direction:reverse] [animation-duration:4s]"
+          // Flowing dashes (stroke-dashoffset) on desktop only; static on phones.
+          className="lg:animate-flow lg:[animation-direction:reverse] lg:[animation-duration:4s]"
         />
       </svg>
 
@@ -135,11 +146,13 @@ function Step({
     >
       <span
         className={cn(
-          "inline-flex size-9 shrink-0 items-center justify-center rounded-lg",
+          "relative isolate inline-flex size-9 shrink-0 items-center justify-center rounded-lg",
           outcome ? "bg-teal text-gold" : "bg-gold/15 text-gold",
-          variant === "review" && "animate-soft-pulse",
         )}
       >
+        {variant === "review" && (
+          <span aria-hidden className="absolute inset-0 -z-10 animate-soft-ring rounded-[inherit] bg-gold/30" />
+        )}
         <Icon aria-hidden className="size-4.5" strokeWidth={1.75} />
       </span>
       <div>
@@ -157,7 +170,7 @@ function Connector() {
   return (
     <li aria-hidden className="relative ml-[1.85rem] h-6 w-0.5 overflow-hidden sm:ml-[2.35rem]">
       <span className="absolute inset-0 bg-white/15" />
-      <span className="absolute inset-0 animate-dash bg-[linear-gradient(to_bottom,var(--color-gold)_0_6px,transparent_6px_10px)] bg-[length:2px_10px]" />
+      <span className="absolute inset-x-0 -top-5 bottom-0 animate-dash bg-[linear-gradient(to_bottom,var(--color-gold)_0_6px,transparent_6px_10px)] bg-[length:2px_10px]" />
     </li>
   );
 }

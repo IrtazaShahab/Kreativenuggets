@@ -11,15 +11,22 @@ import { Wordmark } from "@/components/ui/wordmark";
 import { cn } from "@/lib/utils";
 import { MobileMenu } from "./mobile-menu";
 
-function useScrolled(threshold = 16) {
+/**
+ * True once the page has scrolled more than 16px. Watches a small
+ * sentinel at the top of the document with an IntersectionObserver instead
+ * of a scroll listener, so scrolling never runs code or forces a layout read.
+ */
+function useScrolled() {
+  const sentinelRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > threshold);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [threshold]);
-  return scrolled;
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+    const observer = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, []);
+  return [scrolled, sentinelRef] as const;
 }
 
 function isActive(pathname: string, href: string) {
@@ -29,7 +36,7 @@ function isActive(pathname: string, href: string) {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const scrolled = useScrolled();
+  const [scrolled, sentinelRef] = useScrolled();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobile = useCallback(() => setMobileOpen(false), []);
@@ -39,64 +46,70 @@ export function SiteHeader() {
   const solid = scrolled || servicesOpen;
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300",
-        solid
-          ? "surface-light border-b border-line bg-white/95 shadow-[0_8px_30px_-20px_rgb(7_63_64/0.35)] backdrop-blur-md"
-          : "border-b border-transparent bg-transparent",
-      )}
-    >
-      <div className="container-page flex h-18 items-center justify-between gap-6">
-        <Wordmark tone={solid ? "light" : "dark"} preload />
+    <>
+      {/* Scroll sentinel: 16px tall at the very top of the document (see useScrolled). */}
+      <div ref={sentinelRef} aria-hidden className="pointer-events-none absolute top-0 left-0 h-4 w-px" />
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300",
+          // Solid white on phones and tablets; the frosted backdrop blur (which
+          // re-filters content on every scroll frame) is kept for desktop only.
+          solid
+            ? "surface-light border-b border-line bg-white shadow-[0_8px_30px_-20px_rgb(7_63_64/0.35)] lg:bg-white/95 lg:backdrop-blur-md"
+            : "border-b border-transparent bg-transparent",
+        )}
+      >
+        <div className="container-page flex h-18 items-center justify-between gap-6">
+          <Wordmark tone={solid ? "light" : "dark"} preload />
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {mainNav.map((item) =>
-              item.children ? (
-                <li key={item.href}>
-                  <ServicesDropdown
-                    solid={solid}
-                    active={isActive(pathname, item.href)}
-                    open={servicesOpen}
-                    setOpen={setServicesOpen}
-                  />
-                </li>
-              ) : (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                    className={cn(navLinkClass(solid), isActive(pathname, item.href) && activeClass(solid))}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ),
-            )}
-          </ul>
-        </nav>
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-1">
+              {mainNav.map((item) =>
+                item.children ? (
+                  <li key={item.href}>
+                    <ServicesDropdown
+                      solid={solid}
+                      active={isActive(pathname, item.href)}
+                      open={servicesOpen}
+                      setOpen={setServicesOpen}
+                    />
+                  </li>
+                ) : (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                      className={cn(navLinkClass(solid), isActive(pathname, item.href) && activeClass(solid))}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ),
+              )}
+            </ul>
+          </nav>
 
-        <div className="flex items-center gap-2">
-          <BookCallButton placement="header" size="sm" className="hidden sm:inline-flex" />
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open menu"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-            className={cn(
-              "inline-flex size-11 items-center justify-center rounded-full transition-colors lg:hidden",
-              solid ? "text-teal hover:bg-offwhite" : "text-white hover:bg-white/10",
-            )}
-          >
-            <Menu className="size-5.5" aria-hidden />
-          </button>
+          <div className="flex items-center gap-2">
+            <BookCallButton placement="header" size="sm" className="hidden sm:inline-flex" />
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              className={cn(
+                "inline-flex size-11 items-center justify-center rounded-full transition-colors lg:hidden",
+                solid ? "text-teal hover:bg-offwhite" : "text-white hover:bg-white/10",
+              )}
+            >
+              <Menu className="size-5.5" aria-hidden />
+            </button>
+          </div>
         </div>
-      </div>
 
-      <MobileMenu open={mobileOpen} onClose={closeMobile} pathname={pathname} />
-    </header>
+        <MobileMenu open={mobileOpen} onClose={closeMobile} pathname={pathname} />
+      </header>
+    </>
   );
 }
 

@@ -1,41 +1,45 @@
-"use client";
-
-import { m } from "framer-motion";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /**
- * Subtle entrance animation (handoff §2.4).
+ * Subtle entrance (handoff §2.4), as a server component.
  *
- * The server can't know the visitor's motion preference, so this always renders
- * the same element (branching on useReducedMotion caused a hydration mismatch
- * that left content stuck at opacity 0). Reduced motion is handled by
- * MotionConfig reducedMotion="user" (no movement) plus the [data-reveal] rule in
- * globals.css, which shows the content immediately.
+ * Renders a plain element marked `data-reveal`. The page HTML is fully
+ * visible; after hydration, `ViewportEffects` hides only the marked elements
+ * that are still below the viewport and fades each one in, once, when it
+ * scrolls into view. The fade is a CSS opacity/transform transition, so it
+ * runs on the compositor. Without JavaScript, or with reduced motion,
+ * content simply stays visible.
+ *
+ * Prefer one Reveal per section block over one per card.
  */
 export function Reveal({
   children,
   delay = 0,
-  y = 16,
+  y,
   className,
-  as = "div",
+  as: Comp = "div",
 }: {
   children: ReactNode;
+  /** Seconds. */
   delay?: number;
+  /** Starting offset in px (default 16). */
   y?: number;
   className?: string;
   as?: "div" | "li";
 }) {
-  const Comp = as === "li" ? m.li : m.div;
+  const style: CSSProperties | undefined =
+    delay || y !== undefined
+      ? ({
+          ...(delay ? { "--reveal-delay": `${delay}s` } : {}),
+          ...(y !== undefined ? { "--reveal-y": `${y}px` } : {}),
+        } as CSSProperties)
+      : undefined;
 
+  // `data-reveal` is client-only state set by ViewportEffects, possibly before
+  // this element hydrates; the difference is intentional, so React is told
+  // not to report it (it never patches the attribute back).
   return (
-    <Comp
-      data-reveal=""
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-    >
+    <Comp data-reveal="" suppressHydrationWarning className={className} style={style}>
       {children}
     </Comp>
   );

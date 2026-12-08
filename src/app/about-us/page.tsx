@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { about } from "@/data/about";
 import { site } from "@/data/site";
+import { specialistPerson } from "@/data/specialist";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/sections/page-hero";
+import { SpecialistHeroPanel } from "@/components/sections/specialist-profile";
 import { FinalCta } from "@/components/sections/final-cta";
 import { BookCallButton } from "@/components/ui/book-call-button";
 import { Reveal } from "@/components/ui/reveal";
@@ -20,7 +22,13 @@ export const metadata: Metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About Us" title={about.title} intro={<p>{about.intro}</p>} crumbs={[{ label: "About Us", href: "/about-us" }]}>
+      <PageHero
+        eyebrow="About Us"
+        title={about.title}
+        intro={<p>{about.intro}</p>}
+        crumbs={[{ label: "About Us", href: "/about-us" }]}
+        visual={specialistPerson && <SpecialistHeroPanel profile={specialistPerson} />}
+      >
         <BookCallButton placement="about_hero" size="lg" />
       </PageHero>
 

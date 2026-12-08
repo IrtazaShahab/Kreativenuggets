@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { industries } from "@/data/industries";
-import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 
-/** Industry card grid (7 industries + contact prompt) — homepage Section 7 and /industries. */
+/**
+ * Industry card grid (7 industries + contact prompt) — homepage Section 7 and /industries.
+ * No per-card entrance: the surrounding section provides one.
+ */
 export function IndustryCards({ className }: { className?: string }) {
   return (
     <ul className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5", className)}>
-      {industries.map((industry, i) => (
-        <Reveal as="li" key={industry.slug} delay={(i % 4) * 0.06}>
+      {industries.map((industry) => (
+        <li key={industry.slug}>
           <Link
             href={`/industries/${industry.slug}`}
             className="group flex h-full min-h-44 flex-col justify-between rounded-card border border-line bg-white p-6 transition-[border-color,box-shadow] duration-500 ease-out-expo hover:border-teal/30 hover:shadow-[0_24px_48px_-28px_rgb(7_63_64/0.35)]"
@@ -22,9 +24,9 @@ export function IndustryCards({ className }: { className?: string }) {
             </span>
             <h3 className="mt-8 text-lg leading-snug font-bold text-teal">{industry.name}</h3>
           </Link>
-        </Reveal>
+        </li>
       ))}
-      <Reveal as="li" delay={0.18}>
+      <li>
         <Link
           href="/contact"
           className="group flex h-full min-h-44 flex-col justify-between rounded-card bg-teal p-6 text-white transition-colors duration-300 hover:bg-teal-800"
@@ -40,7 +42,7 @@ export function IndustryCards({ className }: { className?: string }) {
             </span>
           </span>
         </Link>
-      </Reveal>
+      </li>
     </ul>
   );
 }

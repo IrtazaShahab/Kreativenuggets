@@ -7,15 +7,19 @@ const FILL = [22, 40, 58, 78, 100];
  * Custom hero illustration: Strategy → Acquisition → Conversion → Automation → Revenue
  * (handoff §4, Section 1). Purely illustrative — bars are relative and carry
  * no data or performance claims.
+ *
+ * Every loop animates transform or opacity only (compositor-friendly); the
+ * panel float runs on desktop. The parent hero column is a motion zone, so
+ * the loops pause once the hero scrolls away.
  */
 export function GrowthSystemVisual() {
   const stages = home.hero.stages;
 
   return (
     <figure className="relative mx-auto w-full max-w-[34rem] animate-fade-up [animation-delay:150ms]">
-      <div aria-hidden className="absolute -inset-10 animate-soft-pulse rounded-full bg-gold/10 blur-3xl [animation-duration:6s]" />
+      <div aria-hidden className="absolute -inset-16 animate-breathe rounded-full bg-[radial-gradient(closest-side,rgb(244_197_66/0.12),transparent)]" />
 
-      <div className="relative animate-float overflow-hidden rounded-[1.25rem] border border-white/10 bg-teal-900/60 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)] backdrop-blur-sm">
+      <div className="relative overflow-hidden rounded-[1.25rem] border border-white/10 bg-teal-900/75 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)] lg:animate-float">
         {/* Panel header */}
         <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
           <div className="flex items-center gap-2.5">
@@ -45,7 +49,7 @@ export function GrowthSystemVisual() {
             aria-hidden
             className="absolute top-[2.9rem] bottom-[2.9rem] left-[calc(1.25rem+1.125rem-1px)] w-0.5 overflow-hidden rounded-full bg-white/10 sm:left-[calc(1.5rem+1.25rem-1px)]"
           >
-            <div className="motion-decorative absolute inset-0 animate-flow-y bg-[linear-gradient(to_bottom,transparent_0,transparent_18px,var(--color-gold)_18px,var(--color-gold)_28px)] bg-[length:2px_28px] opacity-80" />
+            <div className="motion-decorative absolute inset-x-0 -top-7 bottom-0 animate-flow-y bg-[linear-gradient(to_bottom,transparent_0,transparent_18px,var(--color-gold)_18px,var(--color-gold)_28px)] bg-[length:2px_28px] opacity-80" />
           </div>
 
           <ol className="relative space-y-2.5">
@@ -63,15 +67,18 @@ export function GrowthSystemVisual() {
                   <span
                     className={cn(
                       "relative z-10 inline-flex size-9 items-center justify-center rounded-full border sm:size-10",
-                      last
-                        ? "border-gold bg-gold text-teal"
-                        : "animate-signal border-white/15 bg-teal-800 text-white/85",
+                      last ? "border-gold bg-gold text-teal" : "border-white/15 bg-teal-800 text-white/85",
                     )}
-                    // Signal passes through the stages in order, then rests.
-                    style={last ? undefined : { animationDelay: `${1.6 + i * 0.55}s` }}
                   >
-                    {last && (
+                    {last ? (
                       <span aria-hidden className="motion-decorative absolute inset-0 animate-pulse-ring rounded-full border border-gold" />
+                    ) : (
+                      // Signal passes through the stages in order, then rests.
+                      <span
+                        aria-hidden
+                        className="absolute -inset-px animate-signal-ring rounded-full border border-gold/90 opacity-0 shadow-[0_0_0_6px_rgb(244_197_66/0.18)]"
+                        style={{ animationDelay: `${1.6 + i * 0.55}s` }}
+                      />
                     )}
                     <Icon aria-hidden className="size-4 sm:size-[1.125rem]" strokeWidth={1.75} />
                   </span>

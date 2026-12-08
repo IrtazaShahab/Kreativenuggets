@@ -11,8 +11,11 @@ import {
   Target,
   Repeat,
   TrendingUp,
+  ShoppingBag,
+  Crosshair,
+  Scale,
 } from "lucide-react";
-import type { Capability, CaseStudyPreview, FeatureCard, FrameworkStep, ResultStat } from "@/types/content";
+import type { Capability, FeatureCard, FocusCard, FrameworkStep, PartnerLogo, ResultStat } from "@/types/content";
 
 /**
  * Homepage content — Developer Handoff §4, Sections 1–9.
@@ -38,6 +41,42 @@ export const home = {
       { label: "Automation", icon: Repeat, tags: "CRM · Follow-up" }, // DRAFT tags
       { label: "Revenue", icon: TrendingUp, tags: "Measurable growth" },
     ],
+  },
+
+  /**
+   * E-commerce focus strip, directly below the hero.
+   * DRAFT copy from the homepage upgrade brief; client to approve.
+   * Deliberately carries no figures: the Results block below owns those.
+   */
+  ecommerce: {
+    title: "Helping E-commerce Brands Grow With",
+    highlight: "Performance Marketing",
+    cards: [
+      {
+        title: "Paid acquisition",
+        description: "Reach shoppers through search and social ads.",
+        icon: Megaphone,
+      },
+      {
+        title: "Shopping campaigns",
+        description: "Align product feeds with the queries shoppers use.",
+        icon: ShoppingBag,
+      },
+      {
+        title: "Conversion tracking",
+        description: "Connect campaign spend to purchases.",
+        icon: Crosshair,
+      },
+      {
+        title: "Profit-focused testing",
+        description: "Compare creative and budgets against acquisition cost.",
+        icon: Scale,
+      },
+    ] satisfies FocusCard[],
+    partnersLabel: "Partner brands & stores",
+    // PLACEHOLDER: add approved partner/store logos only (files in public/images/partners).
+    // The row stays hidden while this list is empty.
+    partners: [] as PartnerLogo[],
   },
 
   /** Results & marketing impact — figures supplied by the client; display exactly as given. */
@@ -169,6 +208,21 @@ export const home = {
     ] satisfies FeatureCard[],
   },
 
+  /** Tools strip beside the AI section. DRAFT copy; the tool list lives in src/data/tools.ts. */
+  tools: {
+    eyebrow: "Tools We Use",
+    title: "The Platforms Behind Every Campaign.",
+    body: "We plan, run and measure campaigns in the advertising, research, creative and analytics platforms below.",
+  },
+
+  /** Feedback heading. Quotes live in src/data/testimonials.ts; the section hides when the list is empty. */
+  feedback: {
+    eyebrow: "Recommendations",
+    title: "What people say about working with Nafeel.",
+    // DRAFT
+    body: "Excerpts from recommendations on Nafeel Ahmad's LinkedIn profile, in the recommenders' own words.",
+  },
+
   industries: {
     title: "Growth Strategies Built Around Your Industry.",
     body: "Different industries require different acquisition strategies. We adapt our marketing systems to your audience, business model, buying cycle, and commercial objectives.",
@@ -177,28 +231,7 @@ export const home = {
   caseStudies: {
     title: "Strategy Is Important. Results Matter More.",
     body: "Explore how strategic marketing, creative execution, and data-driven optimization can solve real business challenges.",
-    // PLACEHOLDER projects — no approved case studies supplied yet (handoff §8).
-    // Never add client names, logos, testimonials or figures without approval.
-    items: [
-      {
-        id: "placeholder-1",
-        industry: "SaaS & Technology",
-        services: ["Performance Marketing", "Analytics & Attribution"],
-        isPlaceholder: true,
-      },
-      {
-        id: "placeholder-2",
-        industry: "Real Estate & Property Services",
-        services: ["Marketing Automation", "Website & Landing Pages"],
-        isPlaceholder: true,
-      },
-      {
-        id: "placeholder-3",
-        industry: "E-commerce & Retail",
-        services: ["Content & Creative", "Social Media Marketing"],
-        isPlaceholder: true,
-      },
-    ] satisfies CaseStudyPreview[],
+    // Entries live in src/data/case-studies.ts (shared with /case-studies).
   },
 
   finalCta: {

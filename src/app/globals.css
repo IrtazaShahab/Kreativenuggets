@@ -10,7 +10,9 @@
   --color-gold: #f4c542; /* Golden Yellow */
   --color-offwhite: #f3f5f4; /* Off White */
   --color-charcoal: #182323; /* Dark Charcoal */
-  --color-muted: #687575; /* Muted Grey */
+  /* Muted Grey. Handoff value #687575 is 4.4:1 on off-white (below WCAG AA
+     for body text); this slightly deeper shade keeps the same hue at 5.3:1. */
+  --color-muted: #5b6868;
   --color-line: #e5eae8; /* Light Border */
 
   /* Derived tints used sparingly for depth on dark sections */
@@ -31,24 +33,36 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
+  /*
+   * Decorative loops animate only transform and opacity, so they run on the
+   * compositor and never force main-thread paint or layout while scrolling.
+   * (stroke-dashoffset `flow` is the one exception: desktop-only, and paused
+   * offscreen by [data-motion-zone].)
+   */
   --animate-flow: flow 3.2s linear infinite;
   --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-expo) infinite;
   --animate-grow-x: grow-x 1.4s var(--ease-out-expo) both;
   --animate-flow-y: flow-y 1.6s linear infinite;
   --animate-fade-up: fade-up 0.9s var(--ease-out-expo) both;
+  /* Entrance for critical copy: movement only, so the text is visible on first paint. */
+  --animate-rise: rise 0.9s var(--ease-out-expo) both;
   --animate-float: float 9s ease-in-out infinite;
   --animate-glow-drift: glow-drift 22s ease-in-out infinite alternate;
   --animate-grid-drift: grid-drift 28s linear infinite;
-  --animate-signal: signal 5s var(--ease-out-expo) infinite;
+  --animate-signal-ring: signal-ring 5s var(--ease-out-expo) infinite;
+  --animate-soft-ring: soft-ring 3.2s ease-out infinite;
+  --animate-breathe: breathe 6s ease-in-out infinite;
   --animate-shimmer: shimmer 3.6s ease-in-out infinite;
   --animate-dash: dash 1.4s linear infinite;
-  --animate-soft-pulse: soft-pulse 3.2s ease-in-out infinite;
   --animate-dropdown-in: dropdown-in 0.18s var(--ease-out-expo) both;
   --animate-track-sweep: track-sweep 6s ease-in-out infinite;
+  /* Tools strip: content glides left to right; duration is set per track. */
+  --animate-marquee-right: marquee-right var(--marquee-duration, 80s) linear infinite;
 
+  /* Moves a full-width wrapper so its 6rem marker travels the track (transform, not left). */
   @keyframes track-sweep {
     0% {
-      left: 0;
+      transform: translateX(0);
       opacity: 0;
     }
     12%,
@@ -56,8 +70,21 @@
       opacity: 1;
     }
     100% {
-      left: calc(100% - 6rem);
+      transform: translateX(calc(100% - 6rem));
       opacity: 0;
+    }
+  }
+  @keyframes marquee-right {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(14px);
     }
   }
 
@@ -78,27 +105,24 @@
       transform: translate3d(-6%, 8%, 0) scale(1.12);
     }
   }
+  /* Moves an oversized dot layer by one dot period (28px). */
   @keyframes grid-drift {
     to {
-      background-position:
-        28px 28px,
-        0 0;
+      transform: translate3d(28px, 28px, 0);
     }
   }
-  /* A stage node lights up briefly, in sequence, as a signal passes through. */
-  @keyframes signal {
+  /*
+   * A stage node lights up briefly, in sequence, as a signal passes through:
+   * a gold ring overlay fades in and out (opacity only).
+   */
+  @keyframes signal-ring {
     0%,
+    20%,
     100% {
-      box-shadow: 0 0 0 0 rgb(244 197 66 / 0);
-      border-color: rgb(255 255 255 / 0.15);
+      opacity: 0;
     }
     6% {
-      box-shadow: 0 0 0 6px rgb(244 197 66 / 0.18);
-      border-color: rgb(244 197 66 / 0.9);
-    }
-    20% {
-      box-shadow: 0 0 0 0 rgb(244 197 66 / 0);
-      border-color: rgb(255 255 255 / 0.15);
+      opacity: 1;
     }
   }
   @keyframes shimmer {
@@ -110,18 +134,31 @@
       transform: translateX(220%);
     }
   }
+  /* Dashed connector: an oversized strip moves down by two dash periods. */
   @keyframes dash {
     to {
-      background-position: 0 20px;
+      transform: translateY(20px);
     }
   }
-  @keyframes soft-pulse {
+  /* Expanding, fading ring behind an icon (replaces an animated box-shadow). */
+  @keyframes soft-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    70%,
+    100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+  @keyframes breathe {
     0%,
     100% {
-      box-shadow: 0 0 0 0 rgb(244 197 66 / 0.35);
+      opacity: 0.65;
     }
     50% {
-      box-shadow: 0 0 0 8px rgb(244 197 66 / 0);
+      opacity: 1;
     }
   }
   @keyframes dropdown-in {
@@ -136,9 +173,10 @@
       transform: scaleX(0);
     }
   }
+  /* Dotted connector: an oversized strip moves down by one pattern period. */
   @keyframes flow-y {
     to {
-      background-position: 0 28px;
+      transform: translateY(28px);
     }
   }
   @keyframes fade-up {
@@ -167,6 +205,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keeps keyboard-focused controls clear of the fixed WhatsApp button. */
+    scroll-padding-bottom: 6rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -201,9 +241,31 @@
   .surface-light :focus-visible {
     outline-color: var(--color-teal);
   }
+  /* ...except inside a teal card placed on a light section. */
+  .surface-light .surface-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
 
   [id] {
     scroll-margin-top: 6rem;
+  }
+
+  /* Entrances (see components/ui/reveal.tsx and layout/viewport-effects.tsx). */
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 16px));
+  }
+  [data-reveal="in"] {
+    transition:
+      opacity 0.6s var(--ease-out-expo) var(--reveal-delay, 0s),
+      transform 0.6s var(--ease-out-expo) var(--reveal-delay, 0s);
+  }
+
+  /* Decorative loops pause while their zone is offscreen. */
+  [data-motion-zone="off"] *,
+  [data-motion-zone="off"] *::before,
+  [data-motion-zone="off"] *::after {
+    animation-play-state: paused !important;
   }
 }
 
@@ -274,7 +336,7 @@
   .motion-decorative {
     display: none !important;
   }
-  /* Entrance reveals: show content immediately, overriding Framer's inline styles */
+  /* Entrance reveals: show content immediately */
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;

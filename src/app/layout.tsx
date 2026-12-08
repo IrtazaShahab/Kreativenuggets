@@ -5,7 +5,7 @@ import { jsonLdScript, siteJsonLd } from "@/lib/seo";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
-import { MotionProvider } from "@/components/layout/motion-provider";
+import { ViewportEffects } from "@/components/layout/viewport-effects";
 import { AttributionCapture } from "@/components/layout/attribution-capture";
 import "./globals.css";
 
@@ -54,14 +54,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(siteJsonLd())} />
-        <MotionProvider>
-          <SiteHeader />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-        </MotionProvider>
+        <SiteHeader />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
         <WhatsAppFloat />
+        <ViewportEffects />
         <AttributionCapture />
       </body>
     </html>

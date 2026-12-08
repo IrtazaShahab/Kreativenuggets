@@ -14,7 +14,9 @@ export type AnalyticsEvent =
   | "email_click"
   | "social_click"
   | "service_view"
-  | "case_study_view";
+  | "case_study_view"
+  /** Link to an external website, e.g. a case-study card's "Visit website". */
+  | "outbound_click";
 
 type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
 

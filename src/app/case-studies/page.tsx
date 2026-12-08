@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/sections/page-hero";
-import { CaseStudyPlaceholders } from "@/components/sections/case-study-placeholders";
+import { CaseStudyCards } from "@/components/sections/case-study-cards";
 import { FinalCta } from "@/components/sections/final-cta";
 
 export const metadata: Metadata = pageMetadata({
@@ -12,8 +12,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /**
- * Case studies listing — copy from handoff §8. Individual case studies will live at
- * /case-studies/[slug] once approved entries exist in the CMS.
+ * Case studies listing — copy from handoff §8. Shares its collection with the
+ * homepage preview (src/data/case-studies.ts). Individual case studies will
+ * live at /case-studies/[slug] once approved entries exist in the CMS.
  */
 export default function CaseStudiesPage() {
   return (
@@ -31,7 +32,7 @@ export default function CaseStudiesPage() {
       />
       <section aria-label="Case studies" className="surface-light bg-white py-20 lg:py-28">
         <div className="container-page">
-          <CaseStudyPlaceholders />
+          <CaseStudyCards headingLevel="h2" placement="case_studies_page" />
         </div>
       </section>
       <FinalCta placement="case_studies_final_cta" />

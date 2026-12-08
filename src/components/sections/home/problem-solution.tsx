@@ -6,28 +6,35 @@ import { cn } from "@/lib/utils";
 
 /**
  * Section 3 — Problem / solution (handoff §4) on deep teal.
- * Simple diagrams instead of stock imagery; a slowly drifting dotted grid sits behind.
+ * Simple diagrams instead of stock imagery. A dotted grid drifts behind on
+ * desktop (transform only); the section is a motion zone, so its loops
+ * pause offscreen.
  */
 export function ProblemSolution() {
   const p = home.problem;
   const diagrams = [DisconnectedDiagram, StrategyDiagram, GrowthDiagram];
 
   return (
-    <section aria-labelledby="problem-title" className="relative isolate overflow-hidden bg-teal py-20 text-white lg:py-28">
-      <div aria-hidden className="bg-dots absolute inset-0 -z-10 animate-grid-drift [mask-image:radial-gradient(ellipse_75%_65%_at_50%_45%,black,transparent)]" />
-      <div aria-hidden className="absolute -bottom-40 left-1/2 -z-10 size-[44rem] -translate-x-1/2 rounded-full bg-teal-card/60 blur-[140px]" />
+    <section
+      aria-labelledby="problem-title"
+      data-motion-zone=""
+      suppressHydrationWarning
+      className="relative isolate overflow-hidden bg-teal py-20 text-white lg:py-28"
+    >
+      <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden [mask-image:radial-gradient(ellipse_75%_65%_at_50%_45%,black,transparent)]">
+        <div className="bg-dots absolute -inset-7 lg:animate-grid-drift" />
+      </div>
+      <div aria-hidden className="absolute -bottom-[19rem] left-1/2 -z-10 size-[62rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(20_86_85/0.6),transparent)]" />
 
-      <div className="container-page">
-        <Reveal>
-          <SectionHeading id="problem-title" title={p.title} body={p.body} tone="dark" className="max-w-4xl" />
-        </Reveal>
+      <Reveal className="container-page">
+        <SectionHeading id="problem-title" title={p.title} body={p.body} tone="dark" className="max-w-4xl" />
 
         <ol className="mt-14 grid gap-5 lg:mt-16 lg:grid-cols-3 lg:gap-6">
           {p.cards.map((card, i) => {
             const Diagram = diagrams[i];
             const outcome = i === 2;
             return (
-              <Reveal as="li" key={card.title} delay={i * 0.12} className="relative">
+              <li key={card.title} className="relative">
                 <article
                   className={cn(
                     "group flex h-full flex-col rounded-card border bg-teal-card p-6 shadow-[0_30px_60px_-35px_rgb(0_0_0/0.55)] transition-[border-color,transform] duration-500 ease-out-expo hover:-translate-y-1 sm:p-8",
@@ -52,11 +59,11 @@ export function ProblemSolution() {
                     <ArrowRight className="size-4" />
                   </span>
                 )}
-              </Reveal>
+              </li>
             );
           })}
         </ol>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -97,7 +104,8 @@ function StrategyDiagram() {
           stroke="#F4C542"
           strokeOpacity=".55"
           strokeDasharray="4 6"
-          className="animate-flow [animation-duration:2.6s]"
+          // Flowing dashes (stroke-dashoffset) on desktop only; static on phones.
+          className="lg:animate-flow lg:[animation-duration:2.6s]"
         />
       ))}
       {spokes.map(([x, y], i) => (

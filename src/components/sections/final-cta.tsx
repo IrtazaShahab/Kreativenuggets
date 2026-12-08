@@ -21,14 +21,14 @@ export function FinalCta({
         <div className="absolute top-1/2 left-1/2 size-[56rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.06]" />
         <div className="absolute top-1/2 left-1/2 size-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.07]" />
         <div className="absolute top-1/2 left-1/2 size-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/20" />
-        <div className="absolute top-1/2 left-1/2 size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/10 blur-[100px]" />
+        <div className="absolute top-1/2 left-1/2 size-[44rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(244_197_66/0.1),transparent)]" />
       </div>
 
       <Reveal className="container-page flex flex-col items-center text-center">
         <h2 id={`${placement}-title`} className="max-w-4xl text-h2 font-bold text-white">
           {title}
         </h2>
-        <p className="mt-6 max-w-2xl text-lead text-white/70">{body}</p>
+        <p className="mt-6 max-w-2xl text-lead text-white/75">{body}</p>
         <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
           <TrackedLink
             href="/contact#enquiry"
