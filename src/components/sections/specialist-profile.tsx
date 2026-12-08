@@ -16,33 +16,39 @@ import { cn } from "@/lib/utils";
 const LARGE_PORTRAIT_MIN_WIDTH = 800;
 
 /**
- * Head-and-shoulders portrait (4:5) in a fine gold frame. Without a photo it
+ * Portrait in a fine gold frame. `shape="frame"` (default): head-and-shoulders
+ * 4:5 crop with a small inset. `shape="circle"`: the photo fills a circle edge
+ * to edge inside the gold border, centred on the face. Without a photo it
  * shows the person's initials in the same frame, so the layout is identical
  * once the file is added. Size it with `className` (width only).
  */
 export function ProfilePortrait({
   profile,
   sizes,
+  shape = "frame",
   className,
 }: {
   profile: SpecialistProfile;
   /** next/image `sizes`, matching the rendered width. */
   sizes: string;
+  shape?: "frame" | "circle";
   className?: string;
 }) {
   const { portrait } = profile;
   const isTeam = profile.kind === "team";
+  const circle = shape === "circle";
   return (
     <span
       className={cn(
-        "relative block shrink-0 rounded-2xl border border-gold/80 bg-teal-950/40 p-1 shadow-[0_18px_40px_-24px_rgb(0_0_0/0.6)]",
+        "relative block shrink-0 border border-gold/80 bg-teal-950/40 shadow-[0_18px_40px_-24px_rgb(0_0_0/0.6)]",
+        circle ? "rounded-full" : "rounded-2xl p-1",
         className,
       )}
     >
       <span
         className={cn(
-          "relative block overflow-hidden rounded-xl bg-teal-900",
-          isTeam ? "aspect-square" : "aspect-[4/5]",
+          "relative block overflow-hidden bg-teal-900",
+          circle ? "aspect-square rounded-full" : cn("rounded-xl", isTeam ? "aspect-square" : "aspect-[4/5]"),
         )}
       >
         {portrait ? (
@@ -52,7 +58,7 @@ export function ProfilePortrait({
             height={portrait.height}
             alt={portrait.alt}
             sizes={sizes}
-            className="size-full object-cover object-[50%_22%]"
+            className={cn("size-full object-cover", circle ? "object-center" : "object-[50%_22%]")}
           />
         ) : (
           <span

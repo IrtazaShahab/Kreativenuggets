@@ -10,7 +10,7 @@ Handoff §20 asks for an open-items register and says missing information must n
 | CRM platform and access | Client | Pending | The enquiry form validates on client and server, then shows a labelled preview state. Nothing is delivered. |
 | Enquiry email recipient and sending configuration | Client and developer | Pending | Same as above |
 | GTM, GA4, Google Ads, Meta and LinkedIn IDs | Client (shared securely) | Pending | Events are pushed to `window.dataLayer` only. No tags are loaded. |
-| Nafeel Ahmad's portrait | Client | Pending | Homepage specialist card and About hero show his initials ("NA") in the portrait frame. Add an optimised head-and-shoulders photo at `public/images/team/nafeel-ahmad.webp` (800×1000 or larger for the large About crop) and set `portrait` in `src/data/specialist.ts` |
+| Nafeel Ahmad's portrait | Client | Done | `public/images/team/nafeel-ahmad.jpg` (320×320, cropped on his face) in `src/data/specialist.ts`: circular avatar on the homepage card, inset portrait in the About hero panel. A photo 800px or wider would enable the large About crop |
 | Approved case studies, client logos and client reviews | Client | Pending | Three clearly labelled placeholder project cards with no names or figures. The feedback section shows two LinkedIn recommendations for Nafeel (`src/data/testimonials.ts`); client reviews, with any rating the reviewer gave, can be added there |
 | Privacy Policy and Terms & Conditions | Client / legal | Pending | Placeholder pages (noindex). Consent wording on the form is marked as pending legal review. |
 | Budget ranges and currency for the enquiry form | Client | To confirm | USD ranges in `src/lib/validation/enquiry.ts` |

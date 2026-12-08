@@ -76,11 +76,9 @@ const workflow = {
  * Nafeel Ahmad. Identity source: https://www.linkedin.com/in/mna-marketing/
  * Copy supplied by the client.
  *
- * PLACEHOLDER portrait: until his photo is supplied, his initials are shown.
- * Save an optimised head-and-shoulders photo as
- * public/images/team/nafeel-ahmad.webp (ideally 800×1000 or larger, so the
- * About page can use the large crop) and set, for example:
- *   portrait: { src: "/images/team/nafeel-ahmad.webp", width: 800, height: 1000, alt: "Nafeel Ahmad" },
+ * Portrait: the client-supplied photo, cropped to a 320×320 square centred
+ * on his face (hair included). A photo 800px or wider would also enable the
+ * large About-page crop.
  */
 export const specialistPerson: SpecialistProfile | null = {
   kind: "person",
@@ -89,7 +87,7 @@ export const specialistPerson: SpecialistProfile | null = {
   name: "Nafeel Ahmad",
   initials: "NA",
   role: "Growth & performance marketing",
-  portrait: null,
+  portrait: { src: "/images/team/nafeel-ahmad.jpg", width: 320, height: 320, alt: "Nafeel Ahmad" },
   profileLink: { label: "View LinkedIn profile", href: "https://www.linkedin.com/in/mna-marketing/" },
   bio: "Nafeel brings paid advertising, search and brand strategy together. His work spans lead generation, SEO and social media marketing, with a focus on how those channels support the same business goal.",
   // Areas of practice named in his bio.

@@ -64,6 +64,7 @@ export function Specialist() {
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 gap-y-4 sm:grid-rows-[1fr_auto] sm:gap-x-6 sm:gap-y-2">
               <ProfilePortrait
                 profile={s}
+                shape="circle"
                 sizes="(min-width: 1024px) 160px, (min-width: 640px) 128px, 104px"
                 className="w-26 sm:row-span-2 sm:w-32 lg:w-40"
               />
